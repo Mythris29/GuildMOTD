@@ -1,11 +1,19 @@
 package-as: GuildMOTD
 
 externals:
-  Libs/LibStub: https://repos.wowace.com/wow/libstub/trunk
-  Libs/CallbackHandler-1.0: https://repos.wowace.com/wow/callbackhandler/trunk/CallbackHandler-1.0
+  # Pinned so releases are reproducible. svn externals only support `tag`;
+  # bump these by hand when a library update is actually needed.
+  Libs/LibStub:
+    url: https://repos.wowace.com/wow/libstub/trunk
+    tag: 1.0.3
+  Libs/CallbackHandler-1.0:
+    url: https://repos.wowace.com/wow/callbackhandler/trunk/CallbackHandler-1.0
+    tag: 1.0.9
   Libs/LibDataBroker-1.1:
     url: https://github.com/tekkub/libdatabroker-1-1.git
     type: git
+    # commit = tag v1.1.4 (repo unchanged since 2008)
+    commit: 1a63ede0248c11aa1ee415187c1f9c9489ce3e02
 
 ignore:
   - README.md

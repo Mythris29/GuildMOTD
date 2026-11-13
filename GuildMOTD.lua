@@ -341,7 +341,9 @@ local function OnEvent(self, event, arg1, ...)
 
 		UpdateGuildInfo();
 
-		local motd = arg1 or GetGuildRosterMOTD()
+		-- Only GUILD_MOTD carries the MOTD text; GUILD_ROSTER_UPDATE's payload is a boolean
+		-- (canRequestRosterUpdate), which would break string.len below.
+		local motd = (event == "GUILD_MOTD" and type(arg1) == "string") and arg1 or GetGuildRosterMOTD()
 
 		if(debug) then print("MOTD is ", motd) end
 
@@ -374,7 +376,11 @@ local function OnEvent(self, event, arg1, ...)
 		in_combat = false;
 		if (motd_change_pending) then
 			motd_change_pending = false;
-			ShowMOTD(GetGuildRosterMOTD());
+			local motd = GetGuildRosterMOTD();
+			-- Apply the same filters as the non-combat path; skip blanks so LastMOTD isn't wiped.
+			if motd and string.len(motd) > 0 and ShouldShow(motd) then
+				ShowMOTD(motd);
+			end
 		end
 	end
 
